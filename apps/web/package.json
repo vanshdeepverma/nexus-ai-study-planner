@@ -1,0 +1,49 @@
+{
+  "name": "web",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "vite --strictPort",
+    "build": "vite build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@jitl/quickjs-singlefile-browser-release-sync": "^0.32.0",
+    "@live-codes/java-wasm": "^0.1.0",
+    "@supabase/supabase-js": "^2.120.1",
+    "@tanstack/react-query": "^5.108.7",
+    "@tesseract.js-data/eng": "1.0.0",
+    "@wllama/wllama": "4.1.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "framer-motion": "^15.0.3",
+    "highlight.js": "^11.13.0",
+    "katex": "^0.19.1",
+    "lucide-react": "^1.93.0",
+    "quickjs-emscripten-core": "^0.32.0",
+    "radix-ui": "^1.8.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^7.18.7",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "simple-icons": "^16.41.0",
+    "sucrase": "^3.35.1",
+    "tailwind-merge": "^3.7.3",
+    "tesseract.js": "7.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^7.3.8"
+  },
+  "private": true
+}

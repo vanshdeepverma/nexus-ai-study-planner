@@ -1,0 +1,31 @@
+# Local credentials and deployment state
+.env*
+*.env
+!.env.example
+.vercel/
+.supabase/
+supabase/.temp/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+/apps/web/public/java/
+/apps/web/public/ocr/
+
+# Test runs, downloaded models and local backups
+playwright-report/
+test-results/
+blob-report/
+*.log
+*.gguf
+*.dump
+*.backup
+*.bundle
+.DS_Store

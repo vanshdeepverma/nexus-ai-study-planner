@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: nexus-learning-api
+    runtime: node
+    buildCommand: npm ci --include=dev && npm run check
+    startCommand: npm start -w api
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: WEB_ORIGIN
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
+      - key: EMBEDDING_MODEL
+        sync: false

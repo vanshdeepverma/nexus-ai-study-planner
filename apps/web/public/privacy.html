@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy · NEXUS AI</title>
+    <style>
+      body {
+        background: #090c1d;
+        color: #dddff3;
+        font: 17px/1.7 system-ui;
+        margin: 0;
+      }
+      main {
+        max-width: 700px;
+        margin: auto;
+        padding: 44px 6%;
+      }
+      a {
+        color: #bdadff;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2 {
+        line-height: 1.2;
+        color: white;
+      }
+      h1 {
+        font-size: clamp(34px, 6vw, 52px);
+        margin: 40px 0 8px;
+      }
+      h2 {
+        margin: 36px 0 8px;
+        font-size: 22px;
+      }
+      p {
+        margin: 8px 0;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+      nav a:first-child {
+        margin-right: auto;
+        font-weight: 800;
+        color: white;
+        text-decoration: none;
+      }
+      small {
+        color: #a9b1cc;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="/">NEXUS AI</a><a href="/privacy.html">Privacy Policy</a
+        ><a href="/terms.html">Terms of Service</a>
+      </nav>
+      <h1>Privacy Policy</h1>
+      <small>Updated December 23, 2026</small>
+      <section>
+        <h2>Signing in with Google</h2>
+        <p>
+          Nexus AI Study Planner (NEXUS AI) requests your email and basic Google
+          profile. Google sends identifying information such as your account
+          identifier, email, name and profile image to Supabase Authentication.
+          We use this to sign you in, associate your study records with your
+          account and display your account details. We do not request access to
+          your Gmail messages, contacts or Drive files.
+        </p>
+      </section>
+      <section>
+        <h2>What we save</h2>
+        <p>
+          Supabase stores your account and the study data you choose to provide,
+          including course details, chats, document names, subject labels, original files and extracted text,
+          plans, quiz and exam results, review schedules and coding progress. Older uploads may have extracted text only. We also store approved syllabi, learning preferences, saved study materials, sessions and code submissions. Previously saved goals and subjects may remain in your account. If
+          you upload a profile photo, we store a resized copy in your private
+          account until you replace or remove it. Profile photos are never
+          included in AI prompts. Your sign-in stays in this browser tab. A new tab asks you to
+          sign in. Your browser also stores unfinished exam drafts by account
+          and a sign-out marker for other tabs. Sign out on shared devices.
+        </p>
+      </section>
+      <section>
+        <h2>Online tutor</h2>
+        <p>When you ask the Online tutor, NEXUS sends your question, teaching style, subject and selected context to <a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/">Cloudflare Workers AI</a> to generate a reply with GPT-OSS 20B. This can include up to three excerpts from the chosen document, your chosen syllabus topic, up to two recent exchanges when enabled, and course details, preferences, goals and scores if you opt in. NEXUS does not send your account ID, email field, password or original file to the model. Text you select or enter can contain identifying information. Leave out private details.</p>
+        <p>Cloudflare may process data outside your country and retain operational metadata. To share capacity, NEXUS records account and request IDs with the request time. Old entries are cleared on subsequent requests after the UTC day and the one-minute rate window have ended. Search my notes works without sending questions to Cloudflare.</p>
+        <h2>On-device AI and search</h2>
+        <p>When you choose on-device AI, your browser runs Qwen 2.5 locally. The optional model download connects directly to Hugging Face, which receives normal network details such as your IP address. No question, file or account credentials are sent with that download. You can also load a matching model file from disk. The browser can cache the model until you remove it. Keyword search uses no external model.</p>
+        <p>Your account still stores uploaded materials and chat history in Supabase. English text recognition runs on your device. Extracted text is sent to NEXUS with your image for private indexing.</p>
+      </section>
+      <section>
+        <h2>Study tools</h2>
+        <p>Study kits, syllabus analysis, quizzes and feedback use a local model on your device. NEXUS does not send these requests to Gemini. Text and file indexing is performed by NEXUS. The browser may use your selected course, progress, chat history or document text when preparing an answer. Saved results sync to your account. Keep sensitive information out of uploads and conversations.</p>
+      </section>
+      <section>
+        <h2>Who can see your data</h2>
+        <p>
+          NEXUS uses hosting providers to deliver the site and API, Supabase for
+          authentication and storage, and Google for sign-in.
+          Supabase sends confirmation and password reset emails through a
+          dedicated Gmail account. Google processes the recipient address and
+          message to deliver these emails.
+          These services may process connection and request information. Access
+          to study records is tied to your account. If you join a study circle,
+          members can see your chosen nickname and shared XP. Keep invite codes
+          private. We do not sell Google account data or use it for advertising.
+        </p>
+      </section>
+      <section>
+        <h2>Retention and control</h2>
+        <p>
+          Saved records stay associated with your account until deleted. You can
+          edit your study details on the Profile page. To request access,
+          correction or deletion of your account and stored study data, contact
+          support from your account email. We may need to verify ownership.
+          Removing access through your Google Account stops future Google
+          authorization and does not itself erase study records. Clear site data
+          to remove local drafts.
+        </p>
+      </section>
+      <section>
+        <h2>Google data</h2>
+        <p>
+          Our use and transfer of information received from Google APIs follows
+          the Google API Services User Data Policy, including its Limited Use
+          requirements.
+        </p>
+      </section>
+      <a
+        href="https://developers.google.com/terms/api-services-user-data-policy"
+        >Google API Services User Data Policy</a
+      >
+      <h2>Contact NEXUS AI Support</h2>
+      <a href="mailto:nexus-ai-study-support@googlegroups.com"
+        >nexus-ai-study-support@googlegroups.com</a
+      >
+    </main>
+  </body>
+</html>

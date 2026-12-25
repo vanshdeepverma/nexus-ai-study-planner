@@ -1,0 +1,39 @@
+{
+  "name": "nexus-ai",
+  "version": "1.0.0",
+  "description": "Study planning, document tutoring, exam practice and spaced review with NEXUS AI",
+  "repository": "github:vanshdeepverma/nexus-ai-study-planner",
+  "homepage": "https://nexus-ai-study-planner.vercel.app",
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev -w api\" \"npm run dev -w web\"",
+    "check": "tsc",
+    "test": "vitest run",
+    "build": "npm run check && npm run build -w web",
+    "e2e": "playwright test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^22.20.8",
+    "concurrently": "^10.1.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "5.9",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12"
+  },
+  "private": true,
+  "overrides": {
+    "katex": "0.19.1"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}
