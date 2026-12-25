@@ -104,7 +104,7 @@ test("study journey with isolated HTTP fixtures", async ({ page }, info) => {
   await page.reload();
   await expect(page.getByText("Welcome, Mira")).toBeVisible();
   await page.screenshot({
-    path: "/tmp/dashboard-" + info.project.name + ".png",
+    path: info.outputPath("dashboard.png"),
   });
   const visit = (name: string) =>
     page.locator("aside").getByText(name, { exact: true }).click();
@@ -235,7 +235,7 @@ test("study journey with isolated HTTP fixtures", async ({ page }, info) => {
   await expect(page.getByText("Reset password")).toHaveCount(0);
   await expect(page.locator("main")).toHaveCSS("opacity", "1");
   await page.screenshot({
-    path: "/tmp/nx-profile-" + info.project.name + ".png",
+    path: info.outputPath("profile.png"),
   });
   await visit("Settings");
   await expect(page.getByLabel("University")).toHaveCount(0);
@@ -247,7 +247,7 @@ test("study journey with isolated HTTP fixtures", async ({ page }, info) => {
   ).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("main")).toHaveCSS("opacity", "1");
   await page.screenshot({
-    path: "/tmp/nx-settings-" + info.project.name + ".png",
+    path: info.outputPath("settings.png"),
   });
   await visit("Learning Planner");
   await expect(

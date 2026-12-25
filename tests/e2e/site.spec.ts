@@ -3,7 +3,7 @@ test("explore the platform", async ({ page }, info) => {
   await page.goto("/");
   await expect(page.locator("h1")).toContainText("Learn Smarter");
   await page.waitForTimeout(850);
-  await page.screenshot({ path: "/tmp/nexus-" + info.project.name + ".png" });
+  await page.screenshot({ path: info.outputPath("landing.png") });
   await page.locator(".hero").getByText("How it works").click();
   await expect(page).toHaveURL(/#how$/);
 });
@@ -14,11 +14,16 @@ test("protected pages, recovery and registration", async ({ page }) => {
   await expect(page.getByText("Send reset code")).toBeVisible();
   await page.getByText("Back to login").click();
   await page.getByRole("navigation").getByText("Sign Up").click();
-  await expect(
-    page.getByRole("button", { name: "Create an account", exact: true }),
-  ).toBeVisible();
-  if (await page.getByRole("alert").count())
-    await expect(page.getByText("Sign up", { exact: true })).toBeDisabled();
+  const createAccount = page.getByRole("button", {
+    name: "Create an account",
+    exact: true,
+  });
+  await expect(createAccount).toBeVisible();
+  const alert = page.getByRole("alert");
+  if (await alert.count()) {
+    await expect(alert).toContainText("Supabase is not configured");
+    await expect(createAccount).toBeDisabled();
+  }
 });
 
 test("reopened confirmation link explains how to log in", async ({ page }) => {
@@ -72,7 +77,7 @@ test("password login never creates accounts or sends links", async ({
   );
   await page.getByRole("button", { name: "Hide password" }).click();
   await page.screenshot({
-    path: "/private/tmp/nx-login-" + info.project.name + ".png",
+    path: info.outputPath("login.png"),
   });
   await page.getByRole("button", { name: "Log In" }).click();
   await expect(page.getByRole("alert")).toContainText("incorrect");
@@ -95,7 +100,7 @@ test("registration checks passwords, requests confirmation once and offers login
   await page.goto("http://localhost:5196/signup");
   await expect(page.getByText("Continue with Apple")).toBeVisible();
   await page.screenshot({
-    path: "/private/tmp/nx-signup-" + info.project.name + ".png",
+    path: info.outputPath("signup.png"),
     fullPage: true,
   });
   await page.getByLabel("Email address").fill("learner@example.test");
