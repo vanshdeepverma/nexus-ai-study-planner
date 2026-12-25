@@ -1,4 +1,6 @@
-# NEXUS AI release check · 23 December 2026
+# Release checks · December 2026
+
+These results describe individual releases. For current deployment steps, see the [release checklist](../release.md).
 
 [Production site](https://nexus-ai-study-planner.vercel.app) · [December 22 release](https://vercel.com/vanshdeepverma/nexus-ai-study-planner/2rqaRo5rdJrBVNkzWhFcadwyLT7P) · [December 21 release](https://vercel.com/vanshdeepverma/nexus-ai-study-planner/BG9nYeEQf8hu7hRiZJeFbrTedYUc) · [December 20 release](https://vercel.com/vanshdeepverma/nexus-ai-study-planner/2AEURf9W1VPpdeWW4ifruMtrPTJF)
 
@@ -6,7 +8,7 @@
 
 Supabase migration 007 ran on the NEXUS project. The live database confirmed the reservation function is available to authenticated learners and denied to anonymous callers. Direct reads of the usage table are denied to learners and row security is on. The migration reads no learner work.
 
-The 60-session rehearsal used the NEXUS HTTP API and disposable PostgreSQL with simulated Supabase transport, sign-in and model output. All 60 received reservations, completed streaming and saw just their own correct answer for a shared thread ID. This result measures the test harness. A live model quality check and the [60-session Cloudflare test](hosted-tutor.md) are pending before rollout.
+The 60-session rehearsal used the NEXUS HTTP API and disposable PostgreSQL with simulated Supabase transport, sign-in and model output. All 60 received reservations, completed streaming and saw just their own correct answer for a shared thread ID. This result measures the test harness. A live model quality check and the [60-session Cloudflare test](../hosted-tutor.md) are pending before rollout.
 
 ## Live device release · December 23
 
@@ -14,7 +16,7 @@ The 60-session rehearsal used the NEXUS HTTP API and disposable PostgreSQL with 
 
 The final build passed 48 unit tests and 69 browser checks. The duplicate full model run on a phone-sized viewport was skipped. The real-model and local OCR checks used synthetic coursework in Chromium. Legacy cloud regression cases used test HTTP fixtures. Objective practice now derives answers from exact passage wording. Academic accuracy, a class of 50+ live devices and underage-user privacy safeguards have not been certified.
 
-The [on-device edition](device-ai.md) uses an optional verified local model. The previous cloud results below are historical. The current default server mode declines hosted model requests even when a legacy key remains present. This change needs no new Supabase migration. A local PostgreSQL restoration and 60 simultaneous isolated transactions passed. Separately, 60 concurrent authenticated test uploads exercised the real API against simulated storage and authentication. Test traffic never used an existing learner account.
+The [on-device edition](../device-ai.md) uses an optional verified local model. The previous cloud results below are historical. The current default server mode declines hosted model requests even when a legacy key remains present. This change needs no new Supabase migration. A local PostgreSQL restoration and 60 simultaneous isolated transactions passed. Separately, 60 concurrent authenticated test uploads exercised the real API against simulated storage and authentication. Test traffic never used an existing learner account.
 
 A local production-mode build downloaded the model directly from its pinned URL, verified it, answered a study question, saved it to the test account and cancelled an assessment. A separate test blocked external requests and verified generation from a local file. On-device English OCR passed using a generated lab image. The model can still produce errors. Large inputs, student privacy safeguards and access across device types require further review before unrestricted invitation.
 
@@ -24,7 +26,7 @@ Hold an unrestricted launch for 50+ learners. The free generation allowance cann
 
 ## Live release checks on December 23
 
-[Previous cloud deployment](https://vercel.com/vanshdeepverma/nexus-ai-study-planner/EmM4a4Bj2DVor4qZBwLfveSw6aEy) · [Recovery and capacity notes](recovery.md)
+[Previous cloud deployment](https://vercel.com/vanshdeepverma/nexus-ai-study-planner/EmM4a4Bj2DVor4qZBwLfveSw6aEy) · [Recovery and capacity notes](../recovery.md)
 
 The run used two new aliases in the dedicated NEXUS inbox, two unrelated disposable Supabase identities and synthetic coursework on the real site. Earlier results below are dated history. No existing student profile was used. Checks spanned the starting deployment, the capacity update and the final tutor retry fix.
 
@@ -39,7 +41,7 @@ The run used two new aliases in the dedicated NEXUS inbox, two unrelated disposa
 | Tutor | All seven modes completed. A PDF response cited the source and returned 0.5 Hz, then four cycles for eight seconds. History, generated study kit, flashcards, mind map, questions, revision, saving a resource and deleting its source chat passed. A live grading request recognized one equivalent and one incorrect answer. |
 | Failures and fixes | Updated stale test selectors and made draft checks wait for the form. A retained draft passed a fresh independent login. A network error after a persisted answer led to request-specific stream recovery. An upstream busy response led to one metered retry before the first visible fragment. Partial answers are never replayed. Local fault injection tested both. Provider interruptions can still require a manual retry. |
 | Capacity | 50 simultaneous live task reads under two identities returned only their own tasks. Median 470 ms, p95 873 ms, maximum 879 ms in a single sample. All 50 local clients created separate profiles, saved and completed their tasks. The restored database enforced visibility for each identity and accepted 15 generation and 50 embedding reservations. This did not simulate 50 unique end-to-end sessions. |
-| Safety checks | Migration 006 was applied after a conflict check. All five [hosted permission checks](../supabase/verify_model_limits.sql) passed. Backup restore with synthetic rows in a separate local database passed. Supabase's Backups screen showed no scheduled project backups on the free plan. |
+| Safety checks | Migration 006 was applied after a conflict check. All five [hosted permission checks](../../supabase/verify_model_limits.sql) passed. Backup restore with synthetic rows in a separate local database passed. Supabase's Backups screen showed no scheduled project backups on the free plan. |
 | Engineering | Production build, 37 unit tests and 66 local browser tests passed. The full browser run preceded the final server-only retry fix. Vite flagged the lazy tutor bundle above 500 kB. The production dependency audit reported zero known vulnerabilities. The final deployment passed 18 public routes, 14 scripts, health, 11 signed-out API denials, desktop and mobile login controls, Google handoff, signed-in PDF tutoring, grading, resource retention and row isolation. |
 
 ### Test cleanup
@@ -50,7 +52,7 @@ Removed both testers’ files, checked that the old passwords no longer worked a
 
 [Earlier deployment](https://vercel.com/vanshdeepverma/nexus-ai-study-planner/5a5bHtBfwemGG4i8TxXnG48fcWxm) was promoted on the existing free project. The previous production target was `nexus-ai-study-planner-4g0cefbt6-vanshdeepverma.vercel.app`.
 
-- The hosted preflight found nine existing tables with row security and the five original study record types. Applied migration 005 in the Supabase SQL editor with a five-second lock timeout. All seven fields in the [read-only verification](../supabase/verify_workspace.sql) were true. No existing student rows were read for that check or removed by the migration.
+- The hosted preflight found nine existing tables with row security and the five original study record types. Applied migration 005 in the Supabase SQL editor with a five-second lock timeout. All seven fields in the [read-only verification](../../supabase/verify_workspace.sql) were true. No existing student rows were read for that check or removed by the migration.
 - The local build passed. Vite flagged the lazy tutor bundle above 500 kB. The local PostgreSQL ownership suite, 33 unit checks and 66 browser checks passed. Desktop and mobile used isolated accounts and HTTP fixtures. The production dependency audit reported zero known vulnerabilities.
 - Verified Gemini with synthetic prompts and local samples for chat, retrieval, embeddings, quiz generation, syllabus parsing, planning, custom assessments and grading. Browser tests covered Java, JavaScript, TypeScript, the script execution deadline and unavailable host globals.
 - Stage verification loaded the syllabus route and received a 401 on an unauthenticated assessment request. The Vercel CLI provisioned an automation credential during staging. It was revoked before promotion. The project had zero automation credentials afterward and its SSO settings were unchanged.
@@ -120,8 +122,8 @@ Replaced the rejected SMTP credentials with a dedicated Gmail app password in Su
 
 ## Before broad distribution
 
-1. Test email placement at additional consenting mailboxes without filters or manual reclassification. See the [release checklist](release.md) for template setup.
+1. Test email placement at additional consenting mailboxes without filters or manual reclassification. See the [release checklist](../release.md) for template setup.
 2. Google’s handoff is verified. A full external consent test remains outside the authorized scope. Brand verification is pending. Apple and GitHub are disabled.
-3. Review [Gemini limits](https://aistudio.google.com/rate-limit), provider terms and the [capacity notes](recovery.md). The free project showed 15 generation calls per minute and 500 per day. The shared limiter is live. Large classes need staggered AI use or more capacity. Test real peak traffic with distinct consenting users before broad distribution.
+3. Review [Gemini limits](https://aistudio.google.com/rate-limit), provider terms and the [capacity notes](../recovery.md). The free project showed 15 generation calls per minute and 500 per day. The shared limiter is live. Large classes need staggered AI use or more capacity. Test real peak traffic with distinct consenting users before broad distribution.
 4. Arrange an independent protected backup of the live database and Storage and rehearse a separate restoration. The isolated restore did not access the live dataset. Confirm the learner audience and hosting eligibility.
 5. Keep a private versioned copy of the source and migrations outside the development computer. The verified local Git bundle excludes credentials, ignored files and test results.

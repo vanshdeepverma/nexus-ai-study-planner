@@ -1,6 +1,6 @@
 # NEXUS AI implementation plan
 
-This is a historical plan. See [the current setup](../README.md) and [release checks](production-checks.md) for the latest state.
+This is a historical plan. See [the current setup](../../README.md) and [release checks](production-checks.md) for the latest state.
 
 Audited 22 December 2026. This plan is for the existing npm workspace. The production alias is [NEXUS AI](https://nexus-ai-study-planner.vercel.app). Preserve the current release until its replacement passes the checks below.
 
